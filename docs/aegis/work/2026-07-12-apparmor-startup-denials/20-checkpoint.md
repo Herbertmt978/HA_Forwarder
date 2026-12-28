@@ -26,7 +26,7 @@ Date: 2026-07-12
 
 Live App `24118d52_ha_forwarder` is TCP Relay 0.3.2, started at rating 6 with
 the custom enforcing profile, bridge networking, host port 5279, target
-`192.168.50.89:5279`, zero container restarts, and no update available. Backup
+`192.0.2.20:5279`, zero container restarts, and no update available. Backup
 `26501078` contains version 0.3.1. If a regression appears, stop 0.3.2, restore
 that App from the backup, and reverify the route before resuming investigation.
 

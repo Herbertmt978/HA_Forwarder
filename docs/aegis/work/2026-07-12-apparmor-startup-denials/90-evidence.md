@@ -46,11 +46,11 @@ Date: 2026-07-12
 ## Pre-update HAOS baseline
 
 - Environment: Home Assistant OS 18.1, Home Assistant 2026.7.2, Supervisor
-  2026.06.2, supported amd64 VM 100.
+  2026.06.2, supported amd64 HAOS.
 - Installed TCP Relay 0.3.1 was started at rating 6 with custom AppArmor,
   `host_network: false`, bridge address `172.30.33.3`, boot auto, watchdog true,
   auto-update true, host mapping 5279/tcp to 5279, and target
-  `192.168.50.89:5279` with limits 64 and 15 seconds.
+  `192.0.2.20:5279` with limits 64 and 15 seconds.
 - The 0.3.1 container used the expected `socat` arguments and had zero restarts.
   No active established relay session existed before maintenance.
 - The journal contained only the two known S6 directory-read denial shapes for
@@ -73,10 +73,10 @@ Date: 2026-07-12
 - After each start, Docker reported image 0.3.2, bridge networking, the custom
   profile `24118d52_ha_forwarder`, host mappings on 0.0.0.0 and :: TCP 5279,
   running state, and zero restarts.
-- After each start, a controlled TCP connection from the Proxmox host through
-  Home Assistant `192.168.50.29:5279` was accepted, forked, connected to
-  `192.168.50.89:5279`, entered the transfer loop, and exited cleanly at EOF.
-- Grott recorded both Home Assistant-source connections and disconnections.
+- After each start, a controlled TCP connection from another LAN host through
+  Home Assistant `192.0.2.10:5279` was accepted, forked, connected to
+  `192.0.2.20:5279`, entered the transfer loop, and exited cleanly at EOF.
+- The receiver recorded both Home Assistant-source connections and disconnections.
   Its container remained running with zero restarts.
 - The final denial scan remained zero after relay traffic. Only the 0.3.2 App
   image remains installed; version 0.3.1 remains available through release

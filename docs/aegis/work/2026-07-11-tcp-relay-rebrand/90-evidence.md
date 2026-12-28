@@ -133,10 +133,10 @@ Date: 2026-07-11
 ## Live Home Assistant rollout
 
 - Environment: Home Assistant OS 18.1, Home Assistant 2026.7.2, Supervisor
-  2026.06.2, amd64 HAOS VM 100.
+  2026.06.2, amd64 HAOS.
 - Before maintenance, live 0.3.0 was started at rating 6 on bridge networking
   with auto-update true, boot auto, watchdog true, host mapping 5279/tcp to
-  5279, and target 192.168.50.89:5279.
+  5279, and target 192.0.2.20:5279.
 - The two previously observed long-lived clients were already offline before
   maintenance. No active device session was interrupted by the update.
 - Partial backup e30e25d3 was created and verified to contain installed App
@@ -153,14 +153,14 @@ Date: 2026-07-11
   documented IPv4 listener.
 - The live process remained:
   socat -d -d TCP-LISTEN:5279,fork,reuseaddr,max-children=64
-  TCP:192.168.50.89:5279,connect-timeout=15.
-- Direct destination connectivity from the App container succeeded. Grott was
+  TCP:192.0.2.20:5279,connect-timeout=15.
+- Direct destination connectivity from the App container succeeded. The receiver was
   running with zero restarts, listening on IPv4/IPv6 TCP 5279, and reported no
   recent error, exception, fatal, or traceback lines.
 - After the observation window, TCP Relay remained started at rating 6 with
   zero restarts and no relay error. No device was online, so a controlled TCP
   connection to Home Assistant host port 5279 verified the complete path:
-  listener acceptance, child fork, connection to 192.168.50.89:5279, transfer
+  listener acceptance, child fork, connection to 192.0.2.20:5279, transfer
   loop start, clean EOF, and child exit status 0.
 - Only the 0.3.1 App container and image remain installed. Version 0.3.0 is
   retained only in rollback backup e30e25d3; the earlier 0.2.1 rollback backup

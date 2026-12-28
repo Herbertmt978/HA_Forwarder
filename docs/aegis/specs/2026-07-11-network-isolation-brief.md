@@ -22,8 +22,8 @@ Supervisor-managed port mapping.
 
 ## Compatibility boundary
 
-The production route remains `192.168.50.29:5279` to
-`192.168.50.89:5279`. Both existing clients must reconnect. Raw TCP data must
+The production route remains `192.0.2.10:5279` to
+`192.0.2.20:5279`. Both existing clients must reconnect. Raw TCP data must
 remain bidirectional and unchanged. A stale saved `listen_port` must not alter
 the fixed internal listener and must be removed from persisted options during
 the live migration.
@@ -37,7 +37,7 @@ who previously selected a non-default listen port must re-enter it in Network.
 - Docker network mode is not `host`.
 - Host port 5279 publishes container `5279/tcp`.
 - Both production clients and both destination sessions are established.
-- Grott writes a post-cutover log entry with no fatal error.
+- The receiver writes a post-cutover log entry with no fatal error.
 - App logs and the kernel audit trail contain no relevant errors or AppArmor
   denials.
 - CI lint, shell tests, AppArmor compilation, and container build pass.

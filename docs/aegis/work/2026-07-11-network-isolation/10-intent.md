@@ -18,7 +18,7 @@ changing what the production forwarder does for its two clients.
 - Live rating 6 and non-host Docker networking.
 - Host 5279 mapped to container 5279.
 - Both clients and both destination sessions established.
-- Clean runtime/AppArmor logs and post-cutover Grott activity.
+- Clean runtime/AppArmor logs and post-cutover receiver activity.
 
 ## Stop conditions
 
