@@ -39,7 +39,7 @@ Last updated: 2026-07-12
 - `target_host` is required; target port, connection limit, and connection
   timeout have bounded defaults.
 - The production route on HAOS is host port 5279 to
-  `192.168.50.89:5279`. Two long-lived clients were observed on version 0.3.0
+  `192.0.2.20:5279`. Two long-lived clients were observed on version 0.3.0
   earlier on 2026-07-11; both were offline before the 0.3.1 update.
 - UDP, inbound IPv6, TLS, authentication, source allowlists, and payload
   inspection are outside scope.

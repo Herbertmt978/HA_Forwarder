@@ -47,7 +47,7 @@ backup and monitor through normal Home Assistant operation.
 - Live version 0.3.0 reports rating 6, bridge networking, the expected
   `5279/tcp: 5279` mapping, sanitized options, auto boot, and watchdog enabled.
 - Both clients and both destination sessions remained established with zero
-  container restarts; Grott published both device state topics in consecutive
+  container restarts; the receiver published both device state topics in consecutive
   cycles with no App error or AppArmor denial.
 
 ## Evidence references

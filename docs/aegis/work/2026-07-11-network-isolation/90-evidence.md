@@ -77,7 +77,7 @@
   replace loopback destinations with a hostname or IP reachable from the App
   container before upgrading. Compatibility language distinguishes direct
   separate-LAN routes without guaranteeing every unusual non-loopback case.
-- The current `192.168.50.89:5279` destination is a separate non-loopback LAN
+- The current `192.0.2.20:5279` destination is a separate non-loopback LAN
   host and is therefore unaffected by this semantic change.
 - The metadata security guard now normalizes all requested case-insensitive
   YAML boolean aliases so `yes`, `on`, or `1` cannot bypass checks that reject
@@ -108,15 +108,15 @@
 - Supervisor 2026.06.2 installed version 0.3.0 while the App was stopped with
   boot set to manual and watchdog disabled.
 - Before start, the stale `listen_port` value was removed and the saved state
-  was verified as target `192.168.50.89:5279`, `max_connections: 64`,
+  was verified as target `192.0.2.20:5279`, `max_connections: 64`,
   `connect_timeout: 15`, and Network mapping `5279/tcp: 5279`.
 - The running App reports rating 6, `host_network: false`, bridge address
   `172.30.33.3`, auto boot, auto-update, watchdog, and no update available.
 - Docker published host TCP 5279 to container TCP 5279 on the version 0.3.0
   image and reported zero restarts throughout the stability window.
-- Both source sessions (`192.168.51.47` and `192.168.50.39`) and both target
-  sessions to `192.168.50.89:5279` remained established inside the container.
-- Grott processed packets and published both Home Assistant state topics in
+- Both source sessions (`192.0.2.31` and `192.0.2.32`) and both target
+  sessions to `192.0.2.20:5279` remained established inside the container.
+- The receiver processed packets and published both Home Assistant state topics in
   consecutive 11:18, 11:19, and 11:20 UTC cycles after cutover.
 - Supervisor remained healthy and supported. App logs contained no error,
   failure, denial, fatal, exception, or traceback, and the kernel journal

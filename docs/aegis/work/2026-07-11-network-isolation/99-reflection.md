@@ -20,7 +20,7 @@ container listener separated deployment configuration from runtime behavior.
 The work used RED/GREEN tests, focused spec and quality reviews, full GitHub CI
 on both the pull request and exact merge commit, an annotated release tag, a
 verified pre-update backup, and live network/session/application evidence. The
-rollout remained at zero restarts while Grott published both devices over
+rollout remained at zero restarts while the receiver published both devices over
 multiple consecutive cycles.
 
 ## Review value

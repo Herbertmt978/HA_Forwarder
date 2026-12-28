@@ -17,7 +17,7 @@ version 0.3.2, update the existing Home Assistant VM, and prove the result.
 - Pull-request, exact-main CI, annotated tag, and GitHub Release verification.
 - A rollback-protected in-place HAOS update and two cursor-bounded startup
   observations.
-- Controlled TCP connections through Home Assistant to the configured Grott
+- Controlled TCP connections through Home Assistant to the configured receiver
   destination.
 
 ## Non-goals

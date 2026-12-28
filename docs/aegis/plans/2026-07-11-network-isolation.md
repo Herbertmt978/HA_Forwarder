@@ -26,7 +26,7 @@ Actions, GitHub releases, and HAOS QEMU guest-agent deployment.
 
 ## Compatibility boundary
 
-Keep host TCP 5279, target `192.168.50.89:5279`, two existing clients,
+Keep host TCP 5279, target `192.0.2.20:5279`, two existing clients,
 bidirectional byte transparency, target options, limits, timeout, boot auto,
 watchdog, and auto-update. Move only host-port selection from Options to the
 Network section. Do not grant any new API or namespace access.
@@ -141,7 +141,7 @@ Assistant Core configuration changes.
 - [ ] Start with an automatic failure path that stops 0.3.0 and restores only
       the app from the new backup.
 - [ ] Verify rating 6, non-host Docker networking, published 5279, both clients,
-      both target sessions, Grott post-cutover logs, and no AppArmor denials.
+      both target sessions, receiver post-cutover logs, and no AppArmor denials.
 - [ ] Confirm the app remains stable with zero restarts and retain the backup as
       the bounded rollback artifact.
 
